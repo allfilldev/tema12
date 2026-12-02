@@ -37,14 +37,14 @@ export default function CorporatePage() {
       <ClientLogos />
 
       <section className="container-page pt-20 text-center">
-        <h2 className="section-title mb-2">Harga Bertingkat</h2>
+        <h2 data-reveal="" className="section-title mb-2">Harga Bertingkat</h2>
         <p className="mb-9 text-muted">Semakin banyak paket, semakin hemat per paket</p>
-        <div className="grid gap-5 text-left md:grid-cols-3">
+        <div data-reveal-stagger="" className="grid gap-5 text-left md:grid-cols-3">
           {corporateTiers.map((t, i) => (
             <div key={t.range} className={i === 1 ? 'border border-brand p-7' : 'border border-line p-7'}>
               <p className="text-sm tracking-[0.1em] text-muted uppercase">{t.range}</p>
               <p className="mt-2 mb-5 text-3xl font-medium text-brand">{t.discount}</p>
-              <ul className="space-y-2.5">
+              <ul data-reveal-stagger="" className="space-y-2.5">
                 {t.perks.map((p) => (
                   <li key={p} className="flex gap-2.5"><Icon name="check" size={18} className="mt-0.5 shrink-0 text-brand" />{p}</li>
                 ))}
@@ -55,8 +55,8 @@ export default function CorporatePage() {
       </section>
 
       <section className="container-page pt-20">
-        <h2 className="section-title mb-9 text-center">Alur Pemesanan</h2>
-        <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <h2 data-reveal="" className="section-title mb-9 text-center">Alur Pemesanan</h2>
+        <ol data-reveal-stagger="" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.title} className="border-t-2 border-ink pt-5">
               <span className="text-4xl font-medium text-brand">0{i + 1}</span>
@@ -68,7 +68,7 @@ export default function CorporatePage() {
       </section>
 
       <section className="container-page pt-20">
-        <h2 className="section-title mb-8 text-center">Paket Corporate Populer</h2>
+        <h2 data-reveal="" className="section-title mb-8 text-center">Paket Corporate Populer</h2>
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
           {products.filter((p) => p.category === 'corporate' || p.recipients.includes('atasan')).slice(0, 4).map((p) => <ProductCard key={p.slug} product={p} />)}
         </div>
@@ -78,7 +78,7 @@ export default function CorporatePage() {
         <div className="flex flex-wrap gap-x-16 gap-y-10 bg-soft p-6 sm:p-12">
           <div className="min-w-0 flex-[1_1_320px]">
             <p className="kicker mb-3 text-brand">Minta Penawaran</p>
-            <h2 className="mb-4 text-3xl leading-tight font-medium sm:text-4xl">Ceritakan kebutuhan hampers kantor Anda.</h2>
+            <h2 data-reveal="" className="mb-4 text-3xl leading-tight font-medium sm:text-4xl">Ceritakan kebutuhan hampers kantor Anda.</h2>
             <p className="text-ink-2">Tim kami membalas lewat WhatsApp dengan proposal isi hampers, mockup logo, dan harga per paket dalam 1x24 jam kerja.</p>
           </div>
           <CorporateForm />

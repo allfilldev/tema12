@@ -5,10 +5,10 @@ import { Countdown } from './Countdown';
 export function BatchSchedule({ id, withCountdown = true }: { id?: string; withCountdown?: boolean }) {
   return (
     <div id={id} className="scroll-mt-40 bg-soft px-5 py-12 text-center sm:px-14 sm:py-14">
-      <h2 className="section-title mb-2">Jadwal Pre-Order</h2>
+      <h2 data-reveal="" className="section-title mb-2">Jadwal Pre-Order</h2>
       <p className="mb-8 text-muted">Pilih batch pengiriman. DP 50% saat pesan, pelunasan sebelum dikirim.</p>
       {withCountdown && <Countdown />}
-      <div className="grid gap-4 text-left md:grid-cols-3">
+      <div data-reveal-stagger="" className="grid gap-4 text-left md:grid-cols-3">
         {batches.map((b) => {
           const open = b.status === 'Dibuka';
           const pct = Math.round((b.booked / b.quota) * 100);

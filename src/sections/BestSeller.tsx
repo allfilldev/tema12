@@ -19,7 +19,7 @@ export function BestSeller() {
   return (
     <section className="container-page pt-20">
       <div className="mb-8 text-center">
-        <h2 className="section-title mb-4">Best Seller Lebaran</h2>
+        <h2 data-reveal="" className="section-title mb-4">Best Seller Lebaran</h2>
         <div role="tablist" aria-label="Filter produk" className="inline-flex flex-wrap justify-center gap-x-6">
           {tabs.map((t) => (
             <button key={t.id} type="button" role="tab" aria-selected={t.id === tab} onClick={() => setTab(t.id)} className={cn('min-h-11 border-b-2 px-0.5 text-sm tracking-[0.08em] uppercase', t.id === tab ? 'border-ink text-ink' : 'border-transparent text-faint hover:text-ink')}>
@@ -28,7 +28,8 @@ export function BestSeller() {
           ))}
         </div>
       </div>
-      <div role="tabpanel" className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
+      {/* key per tab: kartu muncul ulang bergantian setiap ganti tab. */}
+      <div key={tab} data-reveal-stagger="" role="tabpanel" className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
         {list.map((p) => <ProductCard key={p.slug} product={p} />)}
       </div>
       <div className="mt-10 text-center">

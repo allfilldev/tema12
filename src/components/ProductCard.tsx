@@ -37,14 +37,14 @@ export function ProductCard({ product, priority }: { product: Product; priority?
     add({ slug: product.slug, name: product.name, variant: v.label, price: v.price, image: product.images[0], batch: shipBatch.id, qty: 1, note: '' });
   };
 
-  const btnCls = cn('btn h-11 min-h-11 flex-1 px-2 text-xs font-semibold text-white sm:text-[13px]', soldOut ? 'bg-muted hover:bg-ink-2' : 'bg-brand hover:bg-brand-2');
+  const btnCls = cn('btn press h-11 min-h-11 flex-1 px-2 text-xs font-semibold text-white sm:text-[13px]', soldOut ? 'bg-muted hover:bg-ink-2' : 'bg-brand hover:bg-brand-2');
 
   return (
-    <div className="group flex flex-col">
-      <Link href={href} className="relative block aspect-square overflow-hidden bg-soft">
+    <div className="pc group flex flex-col">
+      <Link href={href} className="pc-shine relative block aspect-square overflow-hidden bg-soft">
         <Image src={product.images[0]} alt={product.name} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" priority={priority} className="object-cover transition-opacity duration-500 group-hover:opacity-0" />
-        <Image src={product.images[1]} alt="" aria-hidden fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-        {badge && <span className={cn('absolute top-3 left-3 px-2.5 py-1 text-xs tracking-[0.04em] text-white', compareAt ? 'bg-sale' : 'bg-brand')}>{badge}</span>}
+        <Image src={product.images[1]} alt="" aria-hidden fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" className="pc-alt object-cover" />
+        {badge && <span className={cn('pc-tag absolute top-3 left-3 px-2.5 py-1 text-xs tracking-[0.04em] text-white', compareAt ? 'bg-sale' : 'bg-brand')}>{badge}</span>}
         <span className={cn('absolute inset-x-0 bottom-0 flex justify-between gap-2 px-3 py-2 text-[11px] tracking-[0.06em] text-white sm:text-xs', soldOut ? 'bg-ink/85' : 'bg-brand/90')}>
           <span>{soldOut ? `${activeBatch.name} penuh` : `Kirim mulai ${shipBatch.shipStart}`}</span>
           <span className="hidden sm:inline">{soldOut ? `${nextBatch.name}: ${nextBatch.shipStart}` : `PO tutup ${activeBatch.orderEnd.replace(' 2027', '')}`}</span>

@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import { CartDrawer } from '@/components/CartDrawer';
 import { CartProvider } from '@/components/CartProvider';
 import { Footer } from '@/components/Footer';
+import { RevealObserver } from '@/components/RevealObserver';
 import { ShowcaseCTA } from '@/components/ShowcaseCTA';
 import { Header } from '@/components/Header';
 import { site } from '@/content/site';
@@ -36,7 +37,11 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={jost.variable}>
+    <html lang="id" className={jost.variable} suppressHydrationWarning>
+      <head>
+        {/* Tandai JS aktif sebelum halaman tampil, supaya animasi tidak berkedip. Tanpa JS, semua konten langsung terlihat. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         <CartProvider>
           <a href="#konten" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
@@ -46,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="konten">{children}</main>
           <Footer />
           <ShowcaseCTA />
+          <RevealObserver />
           <CartDrawer />
         </CartProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />

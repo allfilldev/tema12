@@ -37,11 +37,11 @@ export default function CaraPesanPage() {
       </section>
 
       <section className="container-page pt-18">
-        <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        <ol data-reveal-stagger="" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {orderSteps.map((s, i) => (
             <li key={s.title} className="border-t-2 border-ink pt-5">
               <span className="text-4xl font-medium text-brand">0{i + 1}</span>
-              <h2 className="mt-3 mb-1.5 text-lg font-medium">{s.title}</h2>
+              <h2 data-reveal="" className="mt-3 mb-1.5 text-lg font-medium">{s.title}</h2>
               <p className="text-muted">{s.desc}</p>
             </li>
           ))}
@@ -54,8 +54,8 @@ export default function CaraPesanPage() {
 
       <section id="syarat" className="container-page scroll-mt-40 pt-20">
         <div className="mx-auto max-w-3xl">
-          <h2 className="section-title mb-6 text-center">Syarat Pre-Order</h2>
-          <ul className="space-y-3.5">
+          <h2 data-reveal="" className="section-title mb-6 text-center">Syarat Pre-Order</h2>
+          <ul data-reveal-stagger="" className="space-y-3.5">
             {terms.map((t) => (
               <li key={t} className="flex gap-3 text-ink-2"><Icon name="check" size={20} className="mt-0.5 shrink-0 text-brand" />{t}</li>
             ))}
@@ -66,13 +66,13 @@ export default function CaraPesanPage() {
       <section id="faq" className="container-page scroll-mt-40 py-20">
         <div className="mx-auto flex max-w-5xl flex-wrap gap-x-16 gap-y-10">
           <div className="min-w-0 flex-[1_1_280px]">
-            <h2 className="section-title mb-4">Pertanyaan Umum</h2>
+            <h2 data-reveal="" className="section-title mb-4">Pertanyaan Umum</h2>
             <p className="mb-6 text-muted">Belum terjawab? Admin kami membalas {site.contact.hours.toLowerCase()}.</p>
             <a href={WA_CONTACT_URL} target="_blank" rel="noopener noreferrer" className="btn bg-[#25D366] font-semibold text-ink hover:bg-[#1DA851]">
               <Icon name="whatsapp" size={18} /> Chat WhatsApp
             </a>
           </div>
-          <div className="min-w-0 flex-[999_1_480px] border-t border-ink">
+          <div data-reveal-stagger="" className="min-w-0 flex-[999_1_480px] border-t border-ink">
             {faqs.map((f, i) => (
               <details key={f.q} open={i === 0} className="group border-b border-line">
                 <summary className="flex min-h-15 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[17px] font-medium">
